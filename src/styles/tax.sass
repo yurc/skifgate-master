@@ -1,0 +1,109 @@
+.tax__title
+  h3
+    font-size: 18px !important
+
+.tax__out
+  p
+    font-size: 12px
+  span
+    font-size: 11px
+    border: 1px solid rgba(0, 0, 0, .25)
+    border-radius: 5px
+    padding: 0 5px
+    // width: 100%
+    margin-top: 2px
+    min-height: 18.5px
+  > div
+    // width: 100%
+
+.tax__out__icons
+  span
+    border: none
+    background: #F14742
+    width: 13px
+    padding: 0px 3.5px
+    min-height: 13px
+    height: 13px
+    border-radius: 50%
+    position: absolute
+    bottom: 5px
+    right: -5px
+
+.tax__timer
+  span
+    font-size: 18px
+
+.tax__code
+  h3
+    font-size: 18px
+    font-weight: normal
+
+  span
+    font-size: 10px
+
+  &__btn
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.12) !important
+    border-radius: 2px !important
+    text-transform: none
+    font-size: 14px
+    font-weight: 500
+    height: 30px
+
+    &--orange
+      background-color: #E37C03
+    &--blue
+      background-color: #2179FC
+    &--red
+      background-color: #FB5750
+
+.tax__code__title
+  &--orange
+    color: #E37C03
+  &--blue
+    color: #2179FC
+  &--red
+    color: #FB5750
+
+.tax__abuser
+  &--amount
+    background-color: #F14742
+    min-width: 20px
+    height: 20px
+    border-radius: 50%
+  &--btn
+    border: 1px solid #F14742
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.12)
+    border-radius: 2px
+    text-transform: none
+    font-size: 14px
+
+.tax__chat
+  &__title
+    span
+      font-size: 12px
+
+    &--avatar
+      background-color: #5C6268
+      border-radius: 50%
+
+  &__messages
+    // height: 276px
+    // height: 100%
+    // overflow-y: hidden
+
+    &--right
+      div
+        @include themify($themes)
+          background-color: themed('main_color')
+        border-radius: 15px
+        margin-left: 16px
+    &--left
+      div
+        background-color: #5C6268
+        border-radius: 15px
+        margin-right: 16px
+
+  &__control
+    &--btn
+      @include themify($themes)
+        background-color: themed('main_color')

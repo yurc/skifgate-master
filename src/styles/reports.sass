@@ -1,0 +1,20 @@
+.reports__transform
+  height: 250px
+  width: 150px
+  position: relative
+  @include themify($themes)
+    border: 1px solid themed('report_color')
+
+.reports__transform span
+  display: inline-block
+  position: absolute
+  transform: rotate(-90deg)
+  transform-origin: 0% 0%
+  bottom: 0
+  left: 15px
+  top: 90%
+  white-space: pre-line
+  width: 220px
+
+.reports__borders
+  border: 2px solid white !important

@@ -1,0 +1,297 @@
+@import '@/styles/colors.sass'
+@import '@/styles/meteo.sass'
+@import '@/styles/tax.sass'
+@import '@/styles/monitoring.sass'
+@import '@/styles/options.sass'
+@import '@/styles/master.sass'
+@import '@/styles/persons-list.sass'
+@import '@/styles/consumption.sass'
+@import '@/styles/table.sass'
+@import '@/styles/reports.sass'
+@import '@/styles/cabinet.sass'
+@import '@/styles/statistics.sass'
+@import '@/styles/weather.sass'
+@import '@/styles/toolbar.sass'
+@import '@/styles/info.sass'
+
+// helper classes
+.posr
+  position: relative
+
+.posa
+  position: absolute
+
+// btn
+.v-btn
+  letter-spacing: normal
+  & &__content
+    color: currentColor
+    max-width: 100%
+
+  & &--disabled
+    color: red !important
+
+.btn__icon--remove
+  @include themify($themes)
+    color: themed('buttonColor') !important
+    caret-color: themed('buttonColor') !important
+
+.btn__icon--remove:hover
+  @include themify($themes)
+    color: themed('main_color') !important
+    caret-color: themed('main_color') !important
+
+.btn__icon--remove:hover::before
+  background-color: transparent !important
+
+.btn__reports
+  padding: 0 4px
+  margin: 6px 6px
+  min-width: 15px
+  text-transform: none
+  font-weight: 400
+  font-size: 13px
+  height: 28px
+  border-bottom: 1px solid transparent
+
+.btn__reports--border
+  @include themify($themes)
+    border-bottom: 1px solid themed('main_color')
+
+// v-menu
+.v-menu--inline
+  display: none
+
+@keyframes settings
+  0%
+  50%
+    transform: rotateZ(360deg)
+  100%
+    transform: none
+
+@media print
+  .v-toolbar, .v-navigation-drawer, div[data-name="main"]
+    display: none
+
+  div[data-name="second"]
+    flex-basis: 100% !important
+    max-width: 100% !important
+    min-height: 100% !important
+    color-adjust: exact
+    -webkit-print-color-adjust: exact
+
+*
+  scrollbar-width: none
+
+.panel__svg:hover svg
+  @include themify($themes)
+    color: themed('main_color') !important
+  transition: all 0.25s ease-out
+
+.panel__svg:hover span
+  @include themify($themes)
+    color: themed('main_color') !important
+  transition: all 0.25s ease-out
+
+.panel__svg svg
+  transition: all 0.25s ease-out
+
+.panel__svg .panel__svg--color
+  transition: all 0.25s ease-out
+
+.dict__icon--search
+  position: absolute
+  right: 8px
+
+.dict__body
+  scrollbar-width: thin
+
+.dict__header
+  @include themify($themes)
+    background: themed('main_color')
+  border-radius: 8px
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+  position: absolute
+  z-index: 1
+  left: 9px
+  width: calc(100% - 18px)
+  height: 40px
+
+  &--monitoring-warning
+    background: #f6980c
+    span
+      color: #4b4a4a
+
+  &--monitoring-error
+    background: #ff5252
+    span
+      color: #4b4a4a
+
+.btn__company
+  padding: 0 5% !important
+  height: 36px !important
+  font-size: 13px
+
+.btn__save
+  background: $white !important
+  @include themify($themes)
+    border: 1px solid themed('main_color')
+  border-radius: 3px
+
+.btn__save:hover
+  @include themify($themes)
+    background: themed('main_color') !important
+  color: $white
+
+.input__multi-select
+  font-size: 12px
+  margin: 0 0 15px 0
+  padding: 0
+
+  .v-input__prepend-inner
+    margin-top: 0px !important
+  .v-input__append-inner
+    margin-top: 1px !important
+  svg
+    height: 10px
+    width: 10px
+  input
+    padding: 0
+  .v-input
+  .v-select__selection--comma
+    margin: 3.5px 4px !important
+  .v-select__slot
+    // background: green
+  .v-input__slot
+    padding: 0 4px
+    border: 1px solid rgba(73, 80, 87, 0.5)
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25)
+    border-radius: 5px
+    &:before
+      border: none !important
+      border-style: none !important
+      bottom: auto !important
+
+.v-input.v-select, .v-input.v-autocomplete
+  .v-input__slot
+    &:before
+      border: none !important
+    &:after
+      border: none !important
+
+.input__main
+  border: 1px solid rgba(0, 0, 0, 0.25)
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25) !important
+  border-radius: 5px
+  margin-bottom: 15px
+  font-size: 12px
+
+.input__calendar
+  min-width: 340px
+  // height: 25px
+  // line-height: 25px !important
+  font-size: 13px !important
+
+.input__calendar input
+  // width: 200px
+
+.window__bg--white
+  background-color: $white
+
+.window__bg--grey
+  background-color: #e5e5e5
+
+.card__dict
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25)
+  margin: 2px 0
+  padding-right: 8px !important
+  padding-left: 12px !important
+
+  &:last-child
+    margin: inherit 0 0
+  p
+    font-size: 10px
+    line-height: 12px
+    margin-bottom: 0
+    color: $grey_darken_custom
+  span
+    font-size: 14px
+    line-height: 17px
+    font-weight: bold
+    margin-bottom: 3px
+    color: #000000
+  &--red
+    border-right: solid 8px red !important
+  &--green
+    border-right: solid 8px green !important
+  &--white
+    border-right: solid 8px white !important
+  &--transparent
+    border-right: solid 8px transparent !important
+  &--weight
+    span
+      font-size: 12px
+      line-height: 15px
+      font-weight: normal
+
+.drawer--gradient
+  background: rgba(84, 83, 82, 0.9) !important
+
+.green--gradient
+  @include themify($themes)
+    background: themed('main_color') !important
+
+.v-card:hover.card__company--blue
+  background-color: white !important
+  transition: 0.5s ease-out
+  cursor: pointer
+
+.v-card:focus:before
+  background: transparent
+
+.v-card.card__company--gray
+  background-color: #f5f5f5 !important
+  transition: 0.5s ease-out
+
+.card__outline
+  outline: none
+
+.list--item__custom .list__tile,
+ul.list--group__header--active.list__tile,
+.list--group__header--active .list__tile::after,
+.list--item__custom .list__tile::after
+  background: none !important
+  border: none !important
+
+/* animations */
+
+.list-complete
+  transition: all 1s
+
+/* main */
+
+.main
+  -webkit-background-size: cover
+  background-size: cover
+  background-position: top center
+  transition: filter 0.5s
+  position: relative
+
+.main__router-view
+  z-index: 1
+  height: calc(100vh - 64px)
+
+.main__bg
+  height: 100vh
+  width: 100vw
+  position: fixed
+
+.main__bg--acs
+  background-position: top center
+  -webkit-background-size: cover
+  background-size: cover
+
+.main__bg--smis
+  background-image: url('../assets/bg-monitoring3.jpeg')
+  background-position: top center
+  -webkit-background-size: cover

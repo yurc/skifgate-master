@@ -1,0 +1,148 @@
+.card__transform
+  position: relative
+  box-shadow: 5
+
+.card__active--size
+  transform: scale(1.05)
+
+.card__active--outline
+  // border: 5px solid black
+  box-shadow: 0 1px 0px 3px #55007F !important
+
+.monitoring__info
+  p
+    font-size: 14px
+    color: $white
+    margin-bottom: 0
+
+  span
+    margin-left: 4px
+    margin-right: 4px
+    width: 21px
+    line-height: 21px
+    border-radius: 50%
+    text-align: center
+    font-size: 24px
+    color: white
+
+.monitoring__settings
+  p
+    font-size: 12px
+    color: #A0A4A7
+    margin-bottom: 0
+
+  span
+    padding-top: 16px
+    height: 100%
+    width: 100%
+    text-align: center
+    border-right: 1px solid rgba(160, 164, 167, .25)
+    font-size: 14px
+    color: #000000
+
+.monitoring__btn
+  border-radius: 3px
+  text-transform: none
+  font-size: 13px
+  width: 100%
+  color: black !important
+
+  @include themify($themes)
+    border: 1px solid themed('main_color')
+    &:hover
+      background-color: themed('main_color')
+      color: white !important
+
+  &--label
+    display: block
+    max-width: 100%
+    overflow: hidden
+    text-overflow: ellipsis
+
+  &--red
+    border: 1px solid $red_color
+    &:hover
+      background-color: $red_color
+      color: white !important
+
+  &--green
+    border: 1px solid #3EAC79
+    &:hover
+      background-color: #3EAC79
+      color: white !important
+
+  &--fire, &--alarm, &--failure, &--warning, &--error
+    font-size: 18px
+    letter-spacing: 1px
+    font-weight: 500
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+
+  &--fire
+    background-color: #FED361
+    color: darken(#FED361, 40%) !important
+    border-bottom: 4px solid #F6BB43
+    box-shadow: 0 0 2px 0 darken(#F6BB43, 40%)
+    &:hover
+      background-color: #FAC12A
+    &:active
+      box-shadow: inset 0px 2px 2px 0 darken(#F6BB43, 40%)
+      border-top: 4px !important
+
+  &--alarm
+    background-color: #F7885E
+    color: darken(#F7885E, 40%) !important
+    border-bottom: 4px solid #E7663F
+    box-shadow: 0 0 2px 0 darken(#E7663F, 40%)
+    &:hover
+      background-color: #FC642C
+    &:active
+      box-shadow: inset 0px 2px 2px 0 darken(#E7663F, 40%)
+      border-top: 4px !important
+
+  &--failure
+    background-color: #F26157
+    color: darken(#F26157, 40%) !important
+    border-bottom: 4px solid #DA4D43
+    box-shadow: 0 0 2px 0 darken(#DA4D43, 40%)
+    &:hover
+      background-color: #F23629
+    &:active
+      box-shadow: inset 0px 2px 2px 0 darken(#DA4D43, 40%)
+      border-top: 4px !important
+
+  &--warning
+    background-color: #F6980C
+    color: white !important
+
+    &:hover
+      background-color: darken(#F6980C, 5%)
+
+  &--error
+    background-color: #F26157
+    color: white !important
+    &:hover
+      background-color: darken(#F26157, 5%)
+
+.monitoring__messages
+  h3
+    font-size: 24px !important
+    font-weight: bold
+    color: #4B4A4A
+
+  p
+    font-size: 24px !important
+    font-weight: normal
+    color: #4B4A4A
+    margin-bottom: 0
+
+  &--warning
+    background-color: #FFD79B !important
+
+  &--error
+    background-color: #FF8F8F !important
+
+.monitoring__href
+  a
+    font-size: 18px
+    color: #4B4A4A
+    text-decoration: underline

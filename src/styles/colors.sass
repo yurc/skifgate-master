@@ -1,0 +1,39 @@
+$main_color: #389667
+$blue_custom: #4B6CFB
+$grey_custom: #495057
+$grey_darken_custom: #83888D
+$blue_grey_custom: #4B6CFB
+$white: #FFFFFF
+$report_color: #E3F3EC
+$red_color: #D94759
+$tax_out_color: #A6A4A4
+$tax_alert_color: #BF4426
+$tax_red_color: #FFE6E5
+$tax_green_color: #DEF5E3
+$tax_blue_color: #DDEBFC
+
+// $themes: (green: (main_color: #389667, report_color: #E3F3EC,buttonColor: #e5e5e5),
+// blue: (main_color: #2D87C8, report_color: #8187FF,buttonColor: #e5e5e5),
+// red: (main_color: #91527F, report_color: #FF7CB7,buttonColor: #e5e5e5),
+// yellow: (main_color: #FFA073, report_color: #EAE898,buttonColor: #e5e5e5),
+// violet: (main_color: #A668D5, report_color: #EAE898,buttonColor: #e5e5e5),
+// orange: (main_color: #FFA073, report_color: #EAE898,buttonColor: #e5e5e5),
+// indigo: (main_color: #7A45D6, report_color: #EAE898,buttonColor: #e5e5e5),
+// yellowlight: (main_color: #FFE573, report_color: #EAE898,buttonColor: #e5e5e5),
+// greenlight: (main_color: #57B9A1, report_color: #EAE898,buttonColor: #e5e5e5))
+
+$themes: (green: (main_color: #389667, report_color: #E3F3EC,buttonColor: #e5e5e5))
+
+@mixin themify($themes)
+  @each $theme, $map in $themes
+    .theme__#{$theme} &
+      $theme-map: () !global
+      @each $key, $submap in $map
+        $value: map-get(map-get($themes, $theme), '#{$key}')
+        $theme-map: map-merge($theme-map, ($key: $value)) !global
+
+      @content
+      $theme-map: null !global
+
+@function themed($key)
+  @return map-get($theme-map, $key)

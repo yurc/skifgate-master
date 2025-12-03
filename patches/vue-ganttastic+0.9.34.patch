@@ -1,0 +1,33 @@
+diff --git a/node_modules/vue-ganttastic/dist/index.js b/node_modules/vue-ganttastic/dist/index.js
+index 5b24c30..3afe268 100644
+--- a/node_modules/vue-ganttastic/dist/index.js
++++ b/node_modules/vue-ganttastic/dist/index.js
+@@ -196,7 +196,7 @@ var script = {
+       hourCount: null,
+       timemarker: null,
+       hourFontSize: "11px",
+-      dayFormat: "dddd, DD. MMMM"
++      dayFormat: "MMM D"
+     };
+   },
+   mounted: function mounted() {
+@@ -258,7 +258,8 @@ var script = {
+     },
+     dayFormatted: function dayFormatted(day) {
+       // do not display day text if the day is smaller than 12%
+-      return day.widthPercentage >= 12 ? moment(day.value).locale(this.locale).format(this.dayFormat) : "";
++      return moment(day.value).locale(this.locale).format(this.dayFormat)
++      // return day.widthPercentage >= 12 ? moment(day.value).locale(this.locale).format(this.dayFormat) : "";
+     }
+   },
+   watch: {
+@@ -437,7 +438,8 @@ var __vue_render__ = function __vue_render__() {
+     }, [_c('div', [_vm._v(" " + _vm._s(_vm.dayFormatted(day)) + " ")]), _vm._v(" "), _c('div', {
+       style: {
+         background: _vm.themeColors.ternary,
+-        color: _vm.themeColors.text
++        color: _vm.themeColors.text,
++        display: 'none'
+       }
+     }, _vm._l(day.ganttHours, function (hour) {
+       return _c('div', {

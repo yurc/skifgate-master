@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+yarn build
+
+scp -r dist/static root@enrgocon.com:/opt/traefik/web/app/static/
+scp -r dist/index.html root@enrgocon.com:/opt/traefik/web/app/templates/
+
+ssh -t root@enrgocon.com "cd /opt/traefik/web/app/ && docker-compose restart && exit ; bash --login"
