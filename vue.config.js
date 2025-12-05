@@ -20,7 +20,7 @@ const paths = [
 
 paths.forEach((url) => {
   proxy[`/${url}`] = {
-    target: 'https://enrgocon.com',
+    target: 'https://data-forge.ru',
     // https: true,
     // secure: false,
     changeOrigin: true,
@@ -33,7 +33,7 @@ module.exports = {
     proxy: {
       ...proxy,
       '/upload/': {
-        target: 'https://lk.enrgocon.com',
+        target: 'https://data-forge.ru',
         changeOrigin: true,
       },
       // '/ws': {

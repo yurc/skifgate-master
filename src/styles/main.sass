@@ -24,39 +24,62 @@
 // btn
 .v-btn
   letter-spacing: normal
+  text-transform: none
+  font-weight: 500
+  border-radius: 8px
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1)
+
   & &__content
     color: currentColor
     max-width: 100%
 
   & &--disabled
-    color: red !important
+    opacity: 0.5 !important
+
+  &:not(.v-btn--icon):not(.v-btn--fab)
+    padding: 0 20px
+    height: 40px
+
+  &.v-btn--icon
+    border-radius: 8px
+
+    &:hover
+      background-color: rgba(16, 185, 129, 0.08)
 
 .btn__icon--remove
   @include themify($themes)
     color: themed('buttonColor') !important
     caret-color: themed('buttonColor') !important
+  transition: all 0.2s ease
 
 .btn__icon--remove:hover
   @include themify($themes)
     color: themed('main_color') !important
     caret-color: themed('main_color') !important
+  transform: scale(1.1)
 
 .btn__icon--remove:hover::before
   background-color: transparent !important
 
 .btn__reports
-  padding: 0 4px
-  margin: 6px 6px
+  padding: 0 12px
+  margin: 6px
   min-width: 15px
   text-transform: none
-  font-weight: 400
+  font-weight: 500
   font-size: 13px
-  height: 28px
-  border-bottom: 1px solid transparent
+  height: 32px
+  border-bottom: 2px solid transparent
+  border-radius: 6px
+  transition: all 0.2s ease
+
+  &:hover
+    background-color: rgba(16, 185, 129, 0.08)
 
 .btn__reports--border
   @include themify($themes)
-    border-bottom: 1px solid themed('main_color')
+    border-bottom: 2px solid themed('main_color')
+    background-color: rgba(16, 185, 129, 0.05)
 
 // v-menu
 .v-menu--inline
@@ -80,8 +103,24 @@
     color-adjust: exact
     -webkit-print-color-adjust: exact
 
+// Global styles
 *
-  scrollbar-width: none
+  scrollbar-width: thin
+  scrollbar-color: rgba(16, 185, 129, 0.3) transparent
+
+  &::-webkit-scrollbar
+    width: 8px
+    height: 8px
+
+  &::-webkit-scrollbar-track
+    background: transparent
+
+  &::-webkit-scrollbar-thumb
+    background: rgba(16, 185, 129, 0.3)
+    border-radius: 4px
+
+    &:hover
+      background: rgba(16, 185, 129, 0.5)
 
 .panel__svg:hover svg
   @include themify($themes)
@@ -105,27 +144,31 @@
 
 .dict__body
   scrollbar-width: thin
+  padding: 2px
 
 .dict__header
   @include themify($themes)
-    background: themed('main_color')
-  border-radius: 8px
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+    background: linear-gradient(135deg, themed('main_color') 0%, rgba(16, 185, 129, 0.85) 100%)
+  border-radius: 12px
+  box-shadow: $shadow_lg
   position: absolute
   z-index: 1
-  left: 9px
-  width: calc(100% - 18px)
-  height: 40px
+  left: 12px
+  width: calc(100% - 24px)
+  height: 48px
+  backdrop-filter: blur(10px)
 
   &--monitoring-warning
-    background: #f6980c
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%)
     span
-      color: #4b4a4a
+      color: #ffffff
+      font-weight: 600
 
   &--monitoring-error
-    background: #ff5252
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%)
     span
-      color: #4b4a4a
+      color: #ffffff
+      font-weight: 600
 
 .btn__company
   padding: 0 5% !important
@@ -135,17 +178,23 @@
 .btn__save
   background: $white !important
   @include themify($themes)
-    border: 1px solid themed('main_color')
-  border-radius: 3px
+    border: 2px solid themed('main_color')
+    color: themed('main_color')
+  border-radius: 8px
+  font-weight: 600
+  box-shadow: $shadow_sm
+  transition: all 0.2s ease
 
-.btn__save:hover
-  @include themify($themes)
-    background: themed('main_color') !important
-  color: $white
+  &:hover
+    @include themify($themes)
+      background: themed('main_color') !important
+    color: $white
+    box-shadow: $shadow_md
+    transform: translateY(-1px)
 
 .input__multi-select
-  font-size: 12px
-  margin: 0 0 15px 0
+  font-size: 13px
+  margin: 0 0 16px 0
   padding: 0
 
   .v-input__prepend-inner
@@ -153,20 +202,27 @@
   .v-input__append-inner
     margin-top: 1px !important
   svg
-    height: 10px
-    width: 10px
+    height: 12px
+    width: 12px
   input
     padding: 0
   .v-input
   .v-select__selection--comma
-    margin: 3.5px 4px !important
+    margin: 4px 6px !important
+    font-weight: 500
   .v-select__slot
     // background: green
   .v-input__slot
-    padding: 0 4px
-    border: 1px solid rgba(73, 80, 87, 0.5)
-    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25)
-    border-radius: 5px
+    padding: 0 12px
+    border: 2px solid #e5e7eb
+    box-shadow: $shadow_sm
+    border-radius: 8px
+    transition: all 0.2s ease
+    &:hover
+      border-color: $main_color_light
+    &:focus-within
+      border-color: $main_color
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1)
     &:before
       border: none !important
       border-style: none !important
@@ -180,11 +236,17 @@
       border: none !important
 
 .input__main
-  border: 1px solid rgba(0, 0, 0, 0.25)
-  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25) !important
-  border-radius: 5px
-  margin-bottom: 15px
-  font-size: 12px
+  border: 2px solid #e5e7eb
+  box-shadow: $shadow_sm !important
+  border-radius: 8px
+  margin-bottom: 16px
+  font-size: 13px
+  transition: all 0.2s ease
+  &:hover
+    border-color: $main_color_light
+  &:focus-within
+    border-color: $main_color
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important
 
 .input__calendar
   min-width: 340px
@@ -199,40 +261,49 @@
   background-color: $white
 
 .window__bg--grey
-  background-color: #e5e5e5
+  background-color: $grey_light
 
 .card__dict
-  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25)
-  margin: 2px 0
-  padding-right: 8px !important
-  padding-left: 12px !important
+  box-shadow: $shadow_sm
+  margin: 4px 0
+  padding: 8px 12px !important
+  border-radius: 8px
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1)
+  cursor: pointer
+  border-left: 3px solid transparent
+
+  &:hover
+    box-shadow: $shadow_md
+    transform: translateY(-1px)
 
   &:last-child
-    margin: inherit 0 0
+    margin-bottom: 0
   p
     font-size: 10px
-    line-height: 12px
+    line-height: 13px
     margin-bottom: 0
-    color: $grey_darken_custom
+    color: $grey_custom
+    font-weight: 400
   span
     font-size: 14px
-    line-height: 17px
-    font-weight: bold
-    margin-bottom: 3px
-    color: #000000
+    line-height: 18px
+    font-weight: 600
+    margin-bottom: 2px
+    color: #111827
+    letter-spacing: -0.01em
   &--red
-    border-right: solid 8px red !important
+    border-right: solid 4px red !important
   &--green
-    border-right: solid 8px green !important
+    border-right: solid 4px $main_color !important
   &--white
-    border-right: solid 8px white !important
+    border-right: solid 4px white !important
   &--transparent
-    border-right: solid 8px transparent !important
+    border-right: solid 4px transparent !important
   &--weight
     span
-      font-size: 12px
-      line-height: 15px
-      font-weight: normal
+      font-size: 13px
+      line-height: 16px
+      font-weight: 500
 
 .drawer--gradient
   background: rgba(84, 83, 82, 0.9) !important
@@ -241,17 +312,48 @@
   @include themify($themes)
     background: themed('main_color') !important
 
+// Global card styles
+.v-card
+  border-radius: 12px !important
+
+  &:not(.elevation-0)
+    box-shadow: $shadow_sm !important
+
+    &:hover
+      box-shadow: $shadow_md !important
+
 .v-card:hover.card__company--blue
   background-color: white !important
-  transition: 0.5s ease-out
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1)
   cursor: pointer
 
-.v-card:focus:before
-  background: transparent
+// Modern search input
+.modern-search
+  .v-input__slot
+    border-radius: 10px !important
+    border: 2px solid #e5e7eb !important
+    box-shadow: $shadow_sm
+    transition: all 0.2s ease
+    background: white
 
-.v-card.card__company--gray
-  background-color: #f5f5f5 !important
-  transition: 0.5s ease-out
+    &:hover
+      border-color: $main_color_light !important
+
+  &.v-input--is-focused
+    .v-input__slot
+      border-color: $main_color !important
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1)
+
+  fieldset
+    border: none !important
+
+.v-card
+  &:focus:before
+    background: transparent
+
+  &.card__company--gray
+    background-color: #f5f5f5 !important
+    transition: 0.5s ease-out
 
 .card__outline
   outline: none

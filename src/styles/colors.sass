@@ -1,16 +1,24 @@
-$main_color: #389667
-$blue_custom: #4B6CFB
-$grey_custom: #495057
-$grey_darken_custom: #83888D
-$blue_grey_custom: #4B6CFB
+// Modern color palette
+$main_color: #10b981
+$main_color_light: #34d399
+$main_color_dark: #059669
+$blue_custom: #3b82f6
+$grey_custom: #6b7280
+$grey_light: #f3f4f6
+$grey_darken_custom: #9ca3af
+$blue_grey_custom: #64748b
 $white: #FFFFFF
-$report_color: #E3F3EC
-$red_color: #D94759
+$report_color: #d1fae5
+$red_color: #ef4444
 $tax_out_color: #A6A4A4
-$tax_alert_color: #BF4426
-$tax_red_color: #FFE6E5
-$tax_green_color: #DEF5E3
-$tax_blue_color: #DDEBFC
+$tax_alert_color: #f97316
+$tax_red_color: #fee2e2
+$tax_green_color: #d1fae5
+$tax_blue_color: #dbeafe
+$shadow_sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05)
+$shadow_md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)
+$shadow_lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)
+$shadow_xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)
 
 // $themes: (green: (main_color: #389667, report_color: #E3F3EC,buttonColor: #e5e5e5),
 // blue: (main_color: #2D87C8, report_color: #8187FF,buttonColor: #e5e5e5),
@@ -22,7 +30,7 @@ $tax_blue_color: #DDEBFC
 // yellowlight: (main_color: #FFE573, report_color: #EAE898,buttonColor: #e5e5e5),
 // greenlight: (main_color: #57B9A1, report_color: #EAE898,buttonColor: #e5e5e5))
 
-$themes: (green: (main_color: #389667, report_color: #E3F3EC,buttonColor: #e5e5e5))
+$themes: (green: (main_color: #10b981, report_color: #d1fae5,buttonColor: #f3f4f6))
 
 @mixin themify($themes)
   @each $theme, $map in $themes

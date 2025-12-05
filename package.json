@@ -6,7 +6,7 @@
     "start": "vue-cli-service serve --port 1234",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
-    "deploy": "yarn build && scp -r dist/* root@enrgocon.com:/opt/traefik/api/app/static"
+    "deploy": "yarn build && scp -r dist/* root@data-forge.ru:/opt/project/energo/web/app/static/main"
   },
   "dependencies": {
     "@mdi/font": "^7.2.96",

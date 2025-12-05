@@ -187,11 +187,20 @@
       </v-layout>
     </dict-title>
     <div class="d-flex overflow-hidden fill-height pt-4">
-      <v-card class="d-flex flex-column elevation-2" style="width: 100%">
-        <div class="px-3 mt-2">
-          <v-text-field type="search" v-model="search" color="main_color">
+      <v-card class="d-flex flex-column elevation-0" style="width: 100%; border-radius: 12px; overflow: hidden;">
+        <div class="px-3 pt-2 pb-1">
+          <v-text-field
+            type="search"
+            v-model="search"
+            color="main_color"
+            placeholder="Поиск..."
+            outlined
+            dense
+            hide-details
+            class="modern-search"
+          >
             <template v-slot:append>
-              <v-icon size="14" class="mt-2">$search</v-icon>
+              <v-icon size="18" color="grey">$search</v-icon>
             </template>
           </v-text-field>
         </div>
